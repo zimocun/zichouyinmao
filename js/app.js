@@ -229,8 +229,9 @@
   }
 
   function upcomingHtml() {
-    var list = [], seenHoliday = {};
-    for (var i = 1; i <= 75 && list.length < 7; i++) {
+    // 列出今后6个月内的节日、节气和假期
+    var list = [], seenHoliday = {}, days = diffDays(T, T.nextMonth(6));
+    for (var i = 1; i <= days; i++) {
       var s = T.next(i), l = s.getLunar(), names = [];
       var jq = l.getJieQi();
       if (jq) names.push(jq);
@@ -244,12 +245,15 @@
       if (names.length) list.push({ s: s, l: l, n: names.join(' · '), d: i });
     }
     if (!list.length) return '';
+    var lastMon = '';
     var rows = list.map(function (o) {
-      return '<div class="up-row" data-d="' + ymd(o.s) + '"><div class="nm">' + o.n +
+      var mon = o.s.getYear() + '年' + o.s.getMonth() + '月', sep = '';
+      if (mon !== lastMon) { sep = '<div class="up-mon">' + mon + '</div>'; lastMon = mon; }
+      return sep + '<div class="up-row" data-d="' + ymd(o.s) + '"><div class="nm">' + o.n +
         '<small>' + o.s.getMonth() + '月' + o.s.getDay() + '日 周' + WEEK[o.s.getWeek()] + ' · ' + lunarText(o.l) + '</small></div>' +
         '<div class="cnt">还有<b>' + o.d + '</b>天</div></div>';
     }).join('');
-    return '<div class="card"><h3>近期节日节气</h3>' + rows + '</div>';
+    return '<div class="card"><h3>近期节日节气<small>6个月内</small></h3>' + rows + '</div>';
   }
 
   function installTip() {

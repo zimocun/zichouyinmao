@@ -269,3 +269,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bz-self-b { display: flex; gap: 8px; margin-top: 8px; }
 .bz-self-b .chip { padding: 5px 12px; font-size: 14px; background: #3a3220; color: #e9cf9c; }
 .bz-self-b .chip.on { background: var(--gold2); color: #1c1c1e; }
+.card h3 small { font-size: 12.5px; font-weight: 400; color: var(--text3); margin-left: 8px; }
+.up-mon { margin-top: 10px; padding: 4px 0; font-size: 13px; color: var(--gold); border-bottom: 1px solid var(--line2); }
+.up-mon + .up-row { border-top: 0; }

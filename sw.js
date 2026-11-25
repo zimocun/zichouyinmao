@@ -1,5 +1,5 @@
 // 离线缓存：先用缓存秒开，同时在后台取新版本
-var CACHE = 'zcym-v11';
+var CACHE = 'zcym-v12';
 var FILES = ['./', 'index.html', 'css/app.css', 'js/lunar.js', 'js/data.js', 'js/app.js', 'fonts/serif.woff',
   'manifest.webmanifest', 'icons/moon-180.png', 'icons/moon-192.png', 'icons/moon-512.png', 'icons/moon-32.png'];
 
