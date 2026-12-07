@@ -21,9 +21,10 @@
 ## 2. 目录结构
 
 仓库根目录`D:\project\万年历\zichouyinmao`（git，分支`main`，远端`origin`）：
-- `index.html`：唯一页面。四个视图`#v-cal`、`#v-alm`、`#v-fo`、`#v-bazi`，底部标签栏`#tabbar`，二级页`#page`（吉日查询）、滚轮弹层`#sheet`、提示`#toast`。依次加载`js/lunar.js`、`js/data.js`、`js/app.js`。
+- `index.html`：唯一页面。四个视图`#v-cal`、`#v-alm`、`#v-fo`、`#v-bazi`，底部标签栏`#tabbar`，二级页`#page`（吉日查询）、滚轮弹层`#sheet`、提示`#toast`。依次加载`js/lunar.js`、`js/tib.js`、`js/data.js`、`js/app.js`。
 - `js/app.js`（895行）：全部应用逻辑，一个IIFE，无框架，用字符串拼接HTML后整体`innerHTML`重绘。
 - `js/lunar.js`：第三方库lunar-javascript 1.7.7（MIT），原样拷贝，与npm包文件逐字节相同，不要手改。
+- `js/tib.js`：`window.Tib`，藏历推算（Phugpa浦派，常数同Janson《Tibetan Calendar Mathematics》）。`fromYmd`返回藏历年/月/日及闰月、重日标记；`info`给出每月殊胜日（名称+“作何善恶成X倍”）和年度大节；`text`格式化。佛历页显示当日藏历、殊胜日卡片和近期藏历殊胜日列表。
 - `js/data.js`：`window.ZD`，只有本应用自己的数据：`yiji`（宜忌术语的现代文解释）、`tianshen`（值神）、`zhixing`（建除）、`pengzu`（彭祖百忌）、`events`（吉日查询的事项与对应的宜忌词）。
 - `css/app.css`（约270行）：全部样式；深色主题，颜色在`:root`变量里；`@font-face`加载`fonts/serif.woff`。
 - `fonts/serif.woff`：衬线粗体子集字体（7.6 KB），用在大号农历日期、时辰干支、八字天干地支（`--serif`变量）；字体回退链里有系统宋体，字体里缺的字会回退显示。
@@ -63,7 +64,7 @@
 - 八字页用出生地时区`B.tz`调同一个函数；时区下拉有UTC-12到UTC+14以及 +3:30、+5:30、+5:45、+9:30。
 
 Service worker缓存策略（`sw.js`）：
-- `CACHE = 'zcym-v9'`；`FILES`是预缓存清单：`./`、`index.html`、`css/app.css`、`js/lunar.js`、`js/data.js`、`js/app.js`、`fonts/serif.woff`、`manifest.webmanifest`、`icons/icon-180/192/512/32.png`。
+- `CACHE = 'zcym-v13'`；`FILES`是预缓存清单：`./`、`index.html`、`css/app.css`、`js/lunar.js`、`js/tib.js`、`js/data.js`、`js/app.js`、`fonts/serif.woff`、`manifest.webmanifest`、`icons/moon-180/192/512/32.png`。
 - install：`caches.addAll`（每个请求带`cache: 'reload'`绕过HTTP缓存），然后`skipWaiting()`。清单里任何一个文件404，整个安装会失败，旧SW继续服务。
 - activate：删除名字不等于当前`CACHE`的所有缓存，`clients.claim()`。
 - fetch：只处理同源GET；先`match`（`ignoreSearch`）命中缓存就立刻返回，同时用`fetch(..., {cache: 'no-cache'})`在后台更新缓存（stale-while-revalidate）；没命中则走网络；网络失败回落缓存。清单外的文件（如`maskable-512.png`）在第一次访问后才进缓存。

@@ -272,3 +272,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .card h3 small { font-size: 12.5px; font-weight: 400; color: var(--text3); margin-left: 8px; }
 .up-mon { margin-top: 10px; padding: 4px 0; font-size: 13px; color: var(--gold); border-bottom: 1px solid var(--line2); }
 .up-mon + .up-row { border-top: 0; }
+.fo-x { font-size: 13.5px; color: #e8a33d; }
+.up-row .nm .fo-x { margin-left: 8px; font-size: 13px; }

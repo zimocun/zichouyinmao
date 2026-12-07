@@ -463,6 +463,8 @@
     return a;
   }
 
+  function tibOf(s) { return Tib.fromYmd(s.getYear(), s.getMonth(), s.getDay()); }
+
   function renderFo(anim) {
     var v = $('#v-fo');
     var s = S.sel, l = s.getLunar(), f = Foto.fromLunar(l);
@@ -495,21 +497,46 @@
         '<div class="cnt">还有<b>' + o.d + '</b>天</div></div>';
     }).join('');
 
+    // 藏历与殊胜日
+    var tb = tibOf(s), ti = Tib.info(tb);
+    var tibHtml = ti.fests.map(function (x) { return '<div class="fo-fest">' + x + '</div>'; }).join('') +
+      ti.days.map(function (x) {
+        return '<div class="fo-row"><span class="fo-nm">' + x.name + '</span><span class="fo-x">' + x.text + '</span></div>';
+      }).join('') +
+      (ti.month ? '<div class="fo-row"><span class="fo-nm">' + ti.month + '</span><span class="fo-rm">藏历' + Tib.monthName(tb) + '整月为殊胜月</span></div>' : '');
+    var tup = [];
+    for (var k = 1; k <= 40 && tup.length < 8; k++) {
+      var sk = T.next(k), tk = tibOf(sk), ik = Tib.info(tk);
+      if (ik.days.length || ik.fests.length) tup.push({ s: sk, t: tk, i: ik, d: k });
+    }
+    var tupHtml = tup.map(function (o) {
+      var nm = o.i.fests.concat(o.i.days.map(function (x) { return x.name; })).join(' · ');
+      var x = o.i.days[0];
+      return '<div class="up-row" data-act="foPick" data-d="' + ymd(o.s) + '"><div class="nm">' + nm + (x ? '<span class="fo-x">' + x.times + '</span>' : '') +
+        '<small>' + o.s.getMonth() + '月' + o.s.getDay() + '日 周' + WEEK[o.s.getWeek()] + ' · 藏历' + Tib.text(o.t) + '</small></div>' +
+        '<div class="cnt">还有<b>' + o.d + '</b>天</div></div>';
+    }).join('');
+
     var body =
       '<div class="alm-date"><label class="dpick">' + s.getYear() + '年' + s.getMonth() + '月' + s.getDay() + '日<i class="caret"></i>' +
         '<input type="date" id="dateInput" value="' + ymd(s) + '"></label></div>' +
       '<div class="alm-big" id="foBig"><button class="arr" data-act="prevDay" aria-label="前一天">' + arrow('l') + '</button>' +
         '<div class="big fo">' + f.getMonthInChinese() + '月' + f.getDayInChinese() + '</div>' +
         '<button class="arr" data-act="nextDay" aria-label="后一天">' + arrow('r') + '</button></div>' +
-      '<div class="alm-gz">佛历' + f.getYearInChinese() + '年<br>农历' + l.getYearInGanZhi() + '年' + lunarText(l) + '　周' + WEEK[s.getWeek()] + '</div>' +
+      '<div class="alm-gz">佛历' + f.getYearInChinese() + '年<br>农历' + l.getYearInGanZhi() + '年' + lunarText(l) + '　周' + WEEK[s.getWeek()] +
+        '<br>藏历' + tb.year + '年' + Tib.text(tb) + '</div>' +
       '<div class="fo-zhai">' + (zhai.length ? zhai.map(function (z) { return '<span class="tag fo">' + z + '</span>'; }).join('') : '<span class="fo-none">当日非斋日</span>') + '</div>' +
       (buddhist.length ? '<div class="fo-card fo-hl"><h3>佛教节日</h3>' + buddhist.map(function (b) { return '<div class="fo-fest">' + b + '</div>'; }).join('') + '</div>' : '') +
+      '<div class="fo-card' + (tibHtml ? ' fo-hl' : '') + '"><h3>藏历殊胜日 · 功德加倍</h3>' + (tibHtml || '<div class="fo-none">当日非藏历殊胜日</div>') + '</div>' +
       '<div class="fo-card"><h3>戒期 · 神诞</h3>' + jieHtml + '</div>' +
       '<div class="fo-card"><h3>二十八宿</h3><div class="fo-row"><span class="fo-nm">' + f.getXiu() + f.getZheng() + f.getAnimal() + '</span><span class="fo-res' + (f.getXiuLuck() === '吉' ? ' g' : '') + '">' + f.getXiuLuck() + '</span>' +
         '<div class="fo-rm">' + f.getGong() + '方' + f.getShou() + '</div></div></div>' +
       (upHtml ? '<div class="card"><h3>近期佛教节日</h3>' + upHtml + '</div>' : '') +
+      (tupHtml ? '<div class="card"><h3>近期藏历殊胜日</h3>' + tupHtml + '</div>' : '') +
       '<div class="fo-note">十斋日：每月初一、初八、十四、十五、十八、廿三、廿四、廿八、廿九、三十。' +
-        '六斋日：初八、十四、十五、廿三及月末两日。三长斋月：正月、五月、九月。戒期据传统戒期表，供修持参考。</div>';
+        '六斋日：初八、十四、十五、廿三及月末两日。三长斋月：正月、五月、九月。戒期据传统戒期表，供修持参考。<br>' +
+        '藏历按时轮历浦派（Phugpa）推算，“重日”为藏历重复的一天。藏历每月殊胜日：初一禅定胜王佛节日（百倍）、初八药师佛节日（千倍）、初十莲师节日（十万倍）、' +
+        '十五阿弥陀佛节日（百万倍）、十八观音菩萨节日（千万倍）、廿一地藏王菩萨节日（亿倍）、廿五空行母节日（十万倍）、三十释迦牟尼佛节日（九亿倍）。倍数据传统藏历殊胜日表，各版本略有出入。</div>';
 
     paint(v, head, body);
     if (anim) $('#foBig .big').style.animation = 'slide' + (anim === 'l' ? 'L' : 'R') + ' .22s ease-out';

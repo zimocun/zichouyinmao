@@ -11,12 +11,13 @@
 ## 文件速览
 - `index.html`：唯一页面（四个视图、标签栏、二级页`#page`、滚轮弹层`#sheet`）。
 - `js/app.js`：全部逻辑（895行IIFE）：`renderCal/renderAlm/renderFo/renderBazi`、`pillarsAt`、`renderZeji`、年月日滚轮。
+- `js/tib.js`：`window.Tib`，藏历（时轮历浦派）推算和藏历殊胜日/功德倍数表，公式取自Janson论文，已与npm包tibetan-date-calculator逐日核对1990–2039年无差异。
 - `js/data.js`：`window.ZD`，宜忌现代文、值神、建除、彭祖、吉日查询事项；`css/app.css`：样式；`fonts/serif.woff`：衬线子集字体。
 - `sw.js`：缓存先行加后台更新，预缓存清单`FILES`；`manifest.webmanifest`：PWA清单；`icons/`：图标。
 - 仓库外`D:\project\万年历\_dev`是npm版lunar-javascript和试算脚本，不发布。
 
 ## 硬规则
-- 改了`index.html`、`css/`、`js/`、`icons/`、`fonts/`或预缓存清单，必须同时提高`sw.js`里的`CACHE`（现为`zcym-v12`，下次`zcym-v13`），否则已安装的手机拿不到新版。新增要离线可用的文件要加进`sw.js`的`FILES`，并确认文件存在，否则整个SW安装会失败。
+- 改了`index.html`、`css/`、`js/`、`icons/`、`fonts/`或预缓存清单，必须同时提高`sw.js`里的`CACHE`（现为`zcym-v13`，下次`zcym-v14`），否则已安装的手机拿不到新版。新增要离线可用的文件要加进`sw.js`的`FILES`，并确认文件存在，否则整个SW安装会失败。
 - 不要提交或推送，除非用户要求。本仓库是公开的：文档、代码、提交信息里不要出现个人信息、出生日期、密钥。
 - 不要手改`js/lunar.js`；升级时从npm包整文件替换，保留`LICENSE-lunar-javascript.txt`。2027年起的法定假日数据要等库更新（现在为0条）。
 - 范围只有万年历、黄历、佛历、八字。天气、工具、会员、运程等栏目用户明确说“先不要”，没有要求不要加。
